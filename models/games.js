@@ -6,12 +6,12 @@ const mongoose = require("mongoose");
 
 // Modelo de un juego/s
 const gameSchema = new mongoose.Schema({
-    gameName: {
+    gameTitle: {
         type: String,
         required: true,
         unique: true,
     },
-    gameDescription : {
+    gameDescription: {
         type: String,
     },
     gameGenre: {
@@ -34,8 +34,8 @@ const gameSchema = new mongoose.Schema({
     },
     gameStatus: {
         type: String,
-        enum: ["Completed", "In Progress", "Wishlist"],
-        default: "In Progress",
+        enum: ["Completed", "Playing", "Wishlist", "Dropped"],
+        default: "Playing",
         required: true,
     },
     gamePlatform: {

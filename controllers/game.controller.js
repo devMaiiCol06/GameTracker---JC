@@ -32,7 +32,7 @@ exports.addGame = async (req, res) => {
     try {
         // Obtener los datos proporcionados por el usuario
         const {
-            gameName,
+            gameTitle,
             gameDescription,
             gameGenre,
             gameStatus,
@@ -42,7 +42,7 @@ exports.addGame = async (req, res) => {
         } = req.body;
 
         // Validar si se proporciono al menos un nombre para el juego
-        if (!gameName) {
+        if (!gameTitle) {
             return res.json({
                 message: "Error: Se requiere el nombre del juego",
                 status: "error",
@@ -50,25 +50,25 @@ exports.addGame = async (req, res) => {
         }
 
         // Verificar si el jeugo ya existe en la base de datos
-        const savedGame = await Games.findOne({ gameName });
+        const savedGame = await Games.findOne({ gameTitle });
 
         if (savedGame) {
             // Imprimir y responder el error
             return res.json({
-                message: `Error: ${gameName} ya se encuentra en tu biblioteca`,
+                message: `Error: ${gameTitle} ya se encuentra en tu biblioteca`,
                 status: "error",
             });
         }
 
         // Obtener fecha del juego completado
-        let gameDateCompleted = ""
+        let gameDateCompleted = "";
         gameStatus === "Completed"
-            ? gameDateCompleted = Date.now()
+            ? (gameDateCompleted = Date.now())
             : gameDateCompleted;
 
         // Agregar el nuevo juego a la base de datos
         await new Games({
-            gameName,
+            gameTitle,
             gameDescription,
             gameGenre,
             gameStatus,
@@ -80,7 +80,7 @@ exports.addGame = async (req, res) => {
 
         // Devolver respuesta al usuario
         return res.json({
-            message: `${gameName} agregado exitosamente`,
+            message: `${gameTitle} agregado exitosamente`,
             status: "success",
         });
     } catch (error) {
@@ -104,7 +104,7 @@ exports.updateGame = async (req, res) => {
         // Obtener los datos proporcionados por el usuario
         const {
             gameId,
-            gameName,
+            gameTitle,
             gameDescription,
             gameGenre,
             gameStatus,
@@ -136,13 +136,15 @@ exports.updateGame = async (req, res) => {
 
         // Actualizar solo los campos del juego proporcionados
         // por el usuario
-        if (gameName) gameToUpdate.gameName = gameName;
+        if (gameTitle) gameToUpdate.gameTitle = gameTitle;
         if (gameDescription) gameToUpdate.gameDescription = gameDescription;
         if (gameGenre) gameToUpdate.gameGenre = gameGenre;
         if (gameStatus) gameToUpdate.gameStatus = gameStatus;
         if (gamePlatform) gameToUpdate.gamePlatform = gamePlatform;
-        if (gameDateCompleted) gameToUpdate.gameDateCompleted = gameDateCompleted;
-        if (gameHoursPlayed !== undefined) gameToUpdate.gameHoursPlayed = gameHoursPlayed;
+        if (gameDateCompleted)
+            gameToUpdate.gameDateCompleted = gameDateCompleted;
+        if (gameHoursPlayed !== undefined)
+            gameToUpdate.gameHoursPlayed = gameHoursPlayed;
         if (gameImage !== undefined) gameToUpdate.gameImage = gameImage;
 
         // Guardar los cambios en la base de datos
@@ -150,7 +152,7 @@ exports.updateGame = async (req, res) => {
 
         // Devolver respuesta al usuario
         return res.json({
-            message: `${gameToUpdate.gameName} editado exitosamente`,
+            message: `${gameToUpdate.gameTitle} editado exitosamente`,
             status: `success`,
         });
     } catch (error) {
@@ -198,7 +200,7 @@ exports.deleteGame = async (req, res) => {
 
         // Devolver respuesta al usuario
         return res.json({
-            message: `${gameToDelete.gameName} elimnado exitosamente`,
+            message: `${gameToDelete.gameTitle} elimnado exitosamente`,
             status: `success`,
         });
     } catch (error) {
