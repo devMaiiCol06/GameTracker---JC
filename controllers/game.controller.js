@@ -39,6 +39,7 @@ exports.addGame = async (req, res) => {
             gamePlatform,
             gameHoursPlayed,
             gameImage,
+            gameReleaseDate,
         } = req.body;
 
         // Validar si se proporciono al menos un nombre para el juego
@@ -76,6 +77,7 @@ exports.addGame = async (req, res) => {
             gameDateCompleted,
             gameHoursPlayed,
             gameImage,
+            gameReleaseDate,
         }).save();
 
         // Devolver respuesta al usuario
@@ -112,6 +114,7 @@ exports.updateGame = async (req, res) => {
             gameDateCompleted,
             gameHoursPlayed,
             gameImage,
+            gameReleaseDate,
         } = req.body;
 
         // Verificar los datos proporcionados por el usuario
@@ -146,9 +149,9 @@ exports.updateGame = async (req, res) => {
         if (gameHoursPlayed !== undefined)
             gameToUpdate.gameHoursPlayed = gameHoursPlayed;
         if (gameImage !== undefined) gameToUpdate.gameImage = gameImage;
-
-        // Guardar los cambios en la base de datos
-        await gameToUpdate.save();
+        if (gameReleaseDate) gameToUpdate.gameReleaseDate = gameReleaseDate;
+            // Guardar los cambios en la base de datos
+            await gameToUpdate.save();
 
         // Devolver respuesta al usuario
         return res.json({
